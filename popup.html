@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dropzone - Visual Clipboard</title>
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="db.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+
+<body class="popup-body">
+  <div class="popup-header flex justify-between items-center">
+    <div class="brand-badge">
+      <img src="icons/icon32.png" alt="Dropzone Icon">
+      <div>
+        <h2 class="text-lime font-bold text-base" style="line-height: 1.1;">Dropzone</h2>
+        <span class="text-muted text-xs">Visual Clipboard</span>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button id="btnOpenFloating" class="btn btn-outline btn-icon-only" title="Buka di Floating Window">
+        <i class="fa-solid fa-window-restore"></i>
+      </button>
+      <button id="btnToggleSettings" class="btn btn-outline btn-icon-only" title="Pengaturan">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+      <button id="openDashboard" class="btn btn-primary text-xs">
+        <span>Galeri</span>
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </button>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+
+  <!-- Dropzone Area -->
+  <div id="dropzone" class="dropzone">
+    <div class="dropzone-icon-box">
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+    </div>
+    <p class="font-semibold text-base text-main">Drag & Drop Gambar</p>
+    <p class="text-xs text-muted mt-1">atau <span class="text-lime font-semibold">Klik / Ctrl+V</span></p>
+  </div>
+
+  <!-- Status Indicator -->
+  <div id="status" class="text-xs text-muted mb-2" style="text-align: center; min-height: 18px;"></div>
+
+  <!-- 6 Recent Images Toggle Bar & Container -->
+  <div class="mt-2 pt-3" style="border-top: 1px dashed var(--border-color);">
+    <button id="btnToggleRecent" class="btn btn-outline text-xs mb-2" style="width: 100%; justify-content: space-between;">
+      <span class="flex items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left text-lime"></i>
+        <span class="font-semibold">6 Gambar Terbaru</span>
+      </span>
+      <i id="recentChevron" class="fa-solid fa-chevron-down text-muted"></i>
+    </button>
+
+    <div id="recentContainer" class="popup-recent-container show">
+      <div id="recentGrid" class="popup-recent-grid">
+        <!-- Render 6 Recent Thumbnails via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Collapsible Panel -->
+  <div id="settingsPanel" class="popup-settings-panel">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-bold text-xs text-lime flex items-center gap-2">
+        <i class="fa-solid fa-gear"></i>
+        <span>Pengaturan Upload</span>
+      </h3>
+      <span id="currentModeBadge" class="settings-badge-tag default">Default</span>
+    </div>
+
+    <!-- Mode Radio Selector -->
+    <label class="settings-option-card mb-2" id="cardOptDefault">
+      <input type="radio" name="popupUploadMode" value="default" checked>
+      <div>
+        <p class="font-semibold text-xs text-main flex items-center gap-2">
+          <i class="fa-solid fa-hard-drive text-muted"></i>
+          <span>Default</span>
+        </p>
+        <p class="text-xs text-muted mt-1">Hanya simpan ke galeri lokal.</p>
+      </div>
+    </label>
+
+    <label class="settings-option-card mb-3" id="cardOptAutomatic">
+      <input type="radio" name="popupUploadMode" value="automatic">
+      <div>
+        <p class="font-semibold text-xs text-main flex items-center gap-2">
+          <i class="fa-solid fa-circle-down text-lime"></i>
+          <span>Automatic Download</span>
+        </p>
+        <p class="text-xs text-muted mt-1">Simpan + download otomatis ke komputer.</p>
+      </div>
+    </label>
+
+    <!-- Custom Download Folder Input -->
+    <div class="mt-3 pt-3" style="border-top: 1px dashed var(--border-color);">
+      <label for="popupFolderInput" class="font-semibold text-xs text-main flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-folder-open text-lime"></i>
+        <span>Subfolder Download</span>
+      </label>
+      <input type="text" id="popupFolderInput" class="input-field text-xs" placeholder="Misal: dropzone">
+      <p class="text-xs text-muted mt-1" style="font-size: 0.7rem;">Folder simpan di dalam Downloads komputer Anda.</p>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="slate-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+
+    <!-- Lime Glow Gradient -->
+    <linearGradient id="lime-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bef264"/>
+      <stop offset="100%" stop-color="#a3e635"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean Base Squircle Background -->
+  <rect x="32" y="32" width="448" height="448" rx="100" fill="url(#slate-bg)" stroke="#334155" stroke-width="8"/>
+
+  <!-- Minimalist Inner Border -->
+  <rect x="48" y="48" width="416" height="416" rx="84" fill="none" stroke="#a3e635" stroke-width="3" stroke-opacity="0.3"/>
+
+  <!-- Professional Minimal Dropzone Clipboard Frame -->
+  <!-- Outer Body Frame -->
+  <rect x="136" y="148" width="240" height="260" rx="32" fill="none" stroke="url(#lime-accent)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Clip Top Bar -->
+  <path d="M 200 148 L 200 120 C 200 108 212 96 226 96 L 286 96 C 300 96 312 108 312 120 L 312 148" fill="none" stroke="url(#lime-accent)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Center Minimal Drop Arrow & Image Horizon Symbol -->
+  <!-- Arrow Shaft & Head -->
+  <path d="M 256 190 L 256 295 M 216 255 L 256 295 L 296 255" fill="none" stroke="url(#lime-accent)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Minimalist Image Horizon Line -->
+  <line x1="184" y1="345" x2="328" y2="345" stroke="#bef264" stroke-width="20" stroke-linecap="round"/>
+</svg>

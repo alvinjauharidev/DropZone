@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Clipboard Galeri - Dropzone</title>
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="db.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+
+<body class="dashboard-body">
+  <!-- Hidden File Input for Dashboard Upload -->
+  <input type="file" id="dashFileInput" accept="image/*" multiple hidden>
+
+  <div class="dashboard-header flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <img src="icons/icon48.png" alt="Dropzone Logo" style="width: 36px; height: 36px;">
+      <div>
+        <h1 class="text-lime font-bold text-xl" style="line-height: 1.2;">Visual Clipboard</h1>
+        <p class="text-muted text-xs">Galeri gambar lokal • Real-time sync</p>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button id="btnRefresh" class="btn btn-outline btn-refresh" title="Refresh Galeri">
+        <i class="fa-solid fa-arrows-rotate"></i>
+        <span>Refresh</span>
+      </button>
+      <button id="btnOpenSettings" class="btn btn-outline">
+        <i class="fa-solid fa-gear"></i>
+        <span>Pengaturan</span>
+      </button>
+      <button id="btnDashUpload" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i>
+        <span>Tambah Gambar</span>
+      </button>
+      <button id="btnToggleSelect" class="btn btn-outline">
+        <i class="fa-solid fa-list-check"></i>
+        <span>Pilih Beberapa</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dashboard Upload Banner / Inline Dropzone -->
+  <div id="dashDropzone" class="dashboard-upload-banner">
+    <div class="flex items-center gap-3">
+      <div class="dropzone-icon-box" style="margin:0; width: 44px; height: 44px; font-size: 1.125rem;">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+      </div>
+      <div>
+        <p class="font-semibold text-sm">Drag & Drop file di sini atau tekan <kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">Ctrl+V</kbd></p>
+        <p class="text-xs text-muted">Mode: <span id="dashModeText" class="text-lime font-semibold">Default</span> • Folder: <span id="dashFolderText" class="text-main font-semibold">dropzone</span></p>
+      </div>
+    </div>
+    <button id="btnBannerUpload" class="btn btn-outline text-xs">
+      <i class="fa-solid fa-file-arrow-up"></i>
+      <span>Pilih File</span>
+    </button>
+  </div>
+
+  <!-- Main Image Grid -->
+  <div id="grid" class="grid-container">
+    <!-- Render Cards via JS -->
+  </div>
+
+  <!-- Floating Action Bar untuk Bulk Actions -->
+  <div id="floatingBar" class="floating-bar">
+    <span id="selectedCount" class="font-bold text-lime text-sm">0 dipilih</span>
+    <div style="width: 1px; height: 20px; background: var(--border-color); margin: 0 0.25rem;"></div>
+    <button id="btnSelectAll" class="btn btn-outline text-xs">
+      <i class="fa-solid fa-square-check"></i>
+      <span id="selectAllText">Pilih Semua</span>
+    </button>
+    <button id="btnBulkDownload" class="btn btn-outline text-xs">
+      <i class="fa-solid fa-download"></i>
+      <span>Download</span>
+    </button>
+    <button id="btnBulkDelete" class="btn btn-danger text-xs">
+      <i class="fa-solid fa-trash-can"></i>
+      <span>Hapus</span>
+    </button>
+    <button id="btnCancelSelect" class="btn btn-outline text-xs" style="border: none;">Batal</button>
+  </div>
+
+  <!-- Lightbox Modal Fullscreen Preview -->
+  <div id="lightboxModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div style="max-width: 80%;">
+          <h3 id="modalTitle" class="font-semibold text-base" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Nama Gambar</h3>
+          <p id="modalSub" class="text-xs text-muted">Ukuran • Dimensi • Tanggal</p>
+        </div>
+        <button id="modalClose" class="btn btn-outline btn-icon-only">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="Full Preview">
+      </div>
+      <div class="modal-footer">
+        <div class="flex gap-2">
+          <button id="modalBtnCopy" class="btn btn-primary text-xs">
+            <i class="fa-solid fa-copy"></i>
+            <span>Salin Gambar</span>
+          </button>
+          <button id="modalBtnDownload" class="btn btn-outline text-xs">
+            <i class="fa-solid fa-download"></i>
+            <span>Download</span>
+          </button>
+        </div>
+        <button id="modalBtnDelete" class="btn btn-danger text-xs">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>Hapus</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal Overlay -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 540px; width: 92%;">
+      <div class="modal-header">
+        <h3 class="font-semibold text-base flex items-center gap-2">
+          <i class="fa-solid fa-gear text-lime"></i>
+          <span>Pengaturan Upload & Download</span>
+        </h3>
+        <button id="settingsModalClose" class="btn btn-outline btn-icon-only">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body flex-col" style="background: var(--bg-card); padding: 1.5rem; text-align: left;">
+        <p class="text-xs text-muted mb-3">Pilih perilaku upload dan lokasi folder simpan:</p>
+
+        <!-- Radio Selection Mode -->
+        <label class="settings-option-card" id="dashOptDefault">
+          <input type="radio" name="dashUploadMode" value="default" checked>
+          <div>
+            <p class="font-semibold text-sm text-main flex items-center gap-2">
+              <i class="fa-solid fa-hard-drive text-muted"></i>
+              <span>Default</span>
+              <span class="settings-badge-tag default">Default</span>
+            </p>
+            <p class="text-xs text-muted mt-1">Hanya simpan ke galeri lokal (tidak otomatis download).</p>
+          </div>
+        </label>
+
+        <label class="settings-option-card mb-3" id="dashOptAutomatic">
+          <input type="radio" name="dashUploadMode" value="automatic">
+          <div>
+            <p class="font-semibold text-sm text-main flex items-center gap-2">
+              <i class="fa-solid fa-circle-down text-lime"></i>
+              <span>Automatic Download</span>
+              <span class="settings-badge-tag auto">Otomatis</span>
+            </p>
+            <p class="text-xs text-muted mt-1">Simpan ke galeri sekaligus download otomatis ke komputer.</p>
+          </div>
+        </label>
+
+        <!-- Custom Subfolder Input -->
+        <div class="pt-3" style="border-top: 1px dashed var(--border-color); width: 100%;">
+          <label for="dashFolderInput" class="font-semibold text-xs text-main flex items-center gap-2 mb-1">
+            <i class="fa-solid fa-folder-open text-lime"></i>
+            <span>Subfolder Custom Download</span>
+          </label>
+          <input type="text" id="dashFolderInput" class="input-field text-xs mt-1" placeholder="Misal: dropzone">
+          <p class="text-xs text-muted mt-1" style="font-size: 0.7rem; line-height: 1.3;">
+            💡 Folder relatif di dalam Downloads (misal: <code>dropzone/</code>).
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button id="btnSaveSettings" class="btn btn-primary text-xs">
+          <i class="fa-solid fa-check"></i>
+          <span>Simpan Pengaturan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">Aksi berhasil!</div>
+</body>
+
+</html>
